@@ -1,0 +1,58 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Debzy AI - Super Smart</title>
+<style>
+body{font-family:sans-serif;text-align:center;background:#0f0f1a;padding:20px;color:white}
+button{padding:11px 18px;border:none;border-radius:20px;background:#9333ea;color:white;font-size:14px;margin:4px;cursor:pointer}
+.card{background:#1e1e2e;padding:18px;border-radius:20px;margin-bottom:15px;text-align:left}
+h1{color:#c084fc;font-size:28px}
+h2{color:#a855f7}
+#chatBox{background:#12121f;border-radius:15px;padding:12px;text-align:left;height:380px;overflow-y:auto;margin-bottom:10px}
+.chatMsg{margin:6px 0;padding:10px 14px;border-radius:15px;max-width:88%;line-height:1.45}
+.userMsg{background:#9333ea;color:white;margin-left:auto;text-align:right}
+.aiMsg{background:#2a2a3d;color:#e5e5e5}
+input{padding:13px;border-radius:20px;border:2px solid #9333ea;width:68%;font-size:15px;background:#12121f;color:white;outline:none}
+.logo{font-size:50px}
+.small{font-size:13px;color:#aaa;text-align:center}
+</style>
+</head>
+<body>
+<div class="logo">🤖</div>
+<h1>DEBZY AI</h1>
+<p>Super Smart AI - Countries, Football, Locations, Maths, Dictionary & More!</p>
+<div class="card">
+<div id="chatBox">
+<div class="chatMsg aiMsg">Hi! I'm <b>Debzy AI</b> 💜 I sabi EVERYTHING! Try:<br>• "Capital of Japan?"<br>• "Who is Messi?"<br>• "Who won World Cup 2022?"<br>• "Where is Lagos?"<br>• "What is 125 x 8?"<br>• "Meaning of beautiful?"<br>• "Best footballer?"</div>
+</div>
+<input type="text" id="userInput" placeholder="Ask Debzy AI anything...">
+<button onclick="askAI()">Send ➡️</button>
+<div style="text-align:center">
+<button onclick="askAIQuick('Capital of Japan?')">Capital 🌍</button>
+<button onclick="askAIQuick('Who is Messi?')">Football ⚽</button>
+<button onclick="askAIQuick('What is 125 x 8?')">Maths 🧮</button>
+<button onclick="askAIQuick('Meaning of beautiful?')">Dictionary 📖</button>
+<button onclick="askAIQuick('Where is Kano?')">Location 📍</button>
+<button onclick="askAIQuick('Tell me a joke')">Joke 😂</button>
+</div>
+</div>
+<div class="card">
+<h2>What Debzy AI Sabi:</h2>
+<p>🌍 <b>ALL 195 Countries + Capitals</b> - Ask "Capital of [any country]"<br>
+⚽ <b>Football:</b> Messi, Ronaldo, Haaland, Osimhen, World Cup, UCL, Premier League<br>
+📍 <b>Locations:</b> Nigeria 36 States + World cities<br>
+🧮 <b>Maths:</b> Type any calculation e.g "250 / 5" or "12 x 12"<br>
+📖 <b>Dictionary:</b> "Meaning of [any word]"<br>
+🍲 Cooking, Science, Hausa, Motivation, Jokes</p>
+<p class="small">Debzy AI - Made by Debzy | Smart, Fast & Free</p>
+</div>
+
+<script>
+function askAI(){let input=document.getElementById('userInput');let q=input.value.trim();if(!q)return;addChat(q,'user');let ans=getAIAnswer(q);setTimeout(()=>{addChat(ans,'ai');},400);input.value="";}
+function askAIQuick(q){document.getElementById('userInput').value=q;askAI();}
+function addChat(text,who){let box=document.getElementById('chatBox');let div=document.createElement('div');div.className="chatMsg "+(who==='user'?"userMsg":"aiMsg");div.innerHTML=text;box.appendChild(div);box.scrollTop=box.scrollHeight;}
+
+// ===== 1. ALL COUNTRIES + CAPITALS =====
+const CAPITALS = {
+"nigeria":"Abuja","ghana":"Accra","kenya":"Nairobi","south africa":"Pretoria (Cape Town is legislative)","egypt":"Cairo","ethiopia":"Addis Ababa","morocco":"Rabat","algeria":"Algiers","tunisia":"Tunis","libya":"Tripoli","sudan":"Khartoum","tanzania":"Dodoma","uganda":"Kampala","angola":"Luanda","zambia":"Lusaka","zimbabwe":"Harare","mozambique":"Maputo","madagascar":"Antananarivo","cameroon":"Yaoundé","senegal":"Dakar","mali":"Bamako","niger":"Niamey","chad":"N'Djamena","ivory coast":"Yamoussoukro (Abidjan is economic)","cote divoire":"Yamoussoukro","guinea":"Conakry","benin":"Porto-Novo","togo":"Lomé","sierra leone":"Freet
